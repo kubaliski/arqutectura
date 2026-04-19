@@ -135,12 +135,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "50-Ejercicios/API REST para sistema de reservas de salas en un centro de coworking.md",
+                "file": "20-MOCs/MOC - APIs y Protocolos.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "API REST para sistema de reservas de salas en un centro de coworking"
+              "title": "MOC - APIs y Protocolos"
             }
           },
           {
@@ -329,8 +329,8 @@
   },
   "active": "7ff5d19347c629d1",
   "lastOpenFiles": [
-    "50-Ejercicios/Diseño de API REST para un Blog.md",
     "50-Ejercicios/API REST para sistema de reservas de salas en un centro de coworking.md",
+    "50-Ejercicios/Diseño de API REST para un Blog.md",
     "00-Inbox/Monolito.md",
     "20-MOCs/Meta/MOC - Roadmap.md",
     "10-Notas/REST.md",

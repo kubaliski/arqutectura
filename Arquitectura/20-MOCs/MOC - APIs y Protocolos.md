@@ -83,12 +83,9 @@ Propiedades y garantías que cruzan todos los estilos:
 
 Cosas que falta crear, ordenadas por prioridad según utilidad en el grafo:
 
-1. **`Idempotency Keys`** — lo citan `[[POST]]`, `[[Idempotencia]]`, `[[Response Envelope]]`. Tres backlinks, urgente.
-2. **`Cacheabilidad HTTP`** — lo citan `[[GET]]`, `[[HEAD]]`, `[[HTTP status codes]]`, `[[REST]]`. Nodo con cuatro entradas.
-3. **`HATEOAS`** — central para entender `[[REST]]` nivel 3, citado desde `[[REST]]` y `[[Response Envelope]]`.
-4. **`API design`** — nota paraguas, citada desde `[[REST]]` y `[[Response Envelope]]`.
-5. **`200 OK con errores en el cuerpo`** — anti-patrón clásico, frecuente en entrevistas/revisiones.
-6. **`Autenticación vs Autorización`** — distinción base que 401/403 codifica.
+1. **`API design`** — nota paraguas, citada desde `[[REST]]` y `[[Response Envelope]]`.
+2. **`200 OK con errores en el cuerpo`** — anti-patrón clásico, frecuente en entrevistas/revisiones.
+3. **`Autenticación vs Autorización`** — distinción base que 401/403 codifica.
 
 ## Preguntas abiertas
 
