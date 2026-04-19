@@ -1,12 +1,12 @@
 ---
 tags:
   - tipo/ejercicio
-  - estado/en-progreso
   - dominio/http-rest
+  - estado/completado
 creado: 2026-04-18
 completado:
-tiempo_estimado:
-tiempo_real:
+tiempo_estimado: "60"
+tiempo_real: "60"
 dificultad:
   - facil
 ---
@@ -152,9 +152,9 @@ Además, responde brevemente a estas preguntas:
 - `Cache-Control` agresivo con `immutable` porque el nombre del archivo incluye hash. Un año de caché.
 - Respuesta con la URL pública del recurso creado.
 
-##  Notas de la Bóveda Consultadas
+## Notas de la Bóveda Consultadas
 
--  [[HTTP verbs]]
+- [[HTTP verbs]]
 - [[HTTP status codes]]
 - [[HATEOAS]]
 - [[HTTP headers]]
@@ -170,4 +170,3 @@ Porque la URL del recurso comentario no se conoce de antemano — el servidor as
 #### C. Código si se intenta comentar en post soft-deleted
 
 **`410 Gone`**. Es más preciso que `404 Not Found` porque comunica al cliente que el recurso existió pero ha desaparecido permanentemente — y por tanto no debe reintentarse. Algunos optan por `404` por defensivo (no revelar que existió), pero si el soft-delete es público (el post era público antes de borrarse), `410` es correcto.
-

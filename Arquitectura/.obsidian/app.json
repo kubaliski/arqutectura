@@ -2,6 +2,7 @@
   "userIgnoreFilters": [
     "90-Meta/Templates/",
     "90-Meta/",
-    "99-Archivo/"
+    "99-Archivo/",
+    "20-MOCs/Meta/"
   ]
 }

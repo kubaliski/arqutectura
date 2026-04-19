@@ -2,8 +2,8 @@
 tags:
   - tipo/concepto
   - nivel/basico
-  - estado/en-progreso
   - domino/api-design
+  - estado/consolidada
 aliases: []
 creado: 2026-04-18
 ---

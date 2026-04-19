@@ -3,9 +3,7 @@ tags:
   - tipo/moc
 creado: 2026-04-18
 ---
-
 ---
-
 
 > Mapa estratégico de la bóveda. Este MOC no indexa lo que ya hay, sino **lo que la bóveda debe cubrir en el futuro** para alcanzar su objetivo: dominio de arquitectura de software con foco final en DDD y Event-Driven Design, con certificación AWS como hito aplicado en el camino.
 > 
@@ -32,6 +30,8 @@ El objetivo de esta fase es construir el **vocabulario común** sobre el que se 
 
 ### Comunicación y protocolos (en progreso)
 
+Núcleo HTTP/REST:
+
 - [x] [[HTTP verbs]]
 - [x] [[HTTP status codes]]
 - [x] [[HTTP headers]]
@@ -41,16 +41,37 @@ El objetivo de esta fase es construir el **vocabulario común** sobre el que se 
 - [x] [[Idempotencia]]
 - [x] [[Idempotency Keys]]
 - [x] [[Response Envelope]]
-- [ ] `[[ETag]]`
+- [x] [[ETag]]
+- [ ] `[[Last-Modified]]` (stub breve: contraste con ETag)
+- [ ] `[[Peticiones condicionales HTTP]]` — paraguas de `If-Match`, `If-None-Match`, `If-Modified-Since`
+- [ ] `[[Invalidación de caché]]`
+- [ ] `[[Richardson Maturity Model]]`
 - [ ] `[[CORS]]`
 - [ ] `[[Content negotiation]]`
 - [ ] `[[Versionado de APIs]]`
 - [ ] `[[Paginación]]`
 - [ ] `[[Rate Limiting]]` [!]
+
+Formatos y patrones de payload:
+
+- [ ] `[[JSON Patch]]` (RFC 6902)
+- [ ] `[[JSON Merge Patch]]` (RFC 7396)
+- [ ] `[[Problem Details for HTTP APIs]]` (RFC 7807)
+- [ ] `[[Formatos de hypermedia]]` — comparación HAL / JSON:API / Siren
+- [ ] `[[HAL]]` (stub si se profundiza)
+
+Alternativas a REST:
+
+- [ ] `[[RPC]]` (paraguas)
+- [ ] `[[SOAP]]` (stub histórico)
 - [ ] `[[gRPC]]`
 - [ ] `[[GraphQL]]`
 - [ ] `[[WebSockets]]`
 - [ ] `[[Server-Sent Events]]`
+
+Documentación:
+
+- [ ] `[[OpenAPI]]` — especificación y herramientas
 
 ### Principios y cualidades fundamentales [!]
 
@@ -83,6 +104,7 @@ Son los conceptos más citados desde todos los demás. Merecen estar muy sólido
 - [ ] `[[Mantenibilidad]]`
 - [ ] `[[Observabilidad]]` [!]
 - [ ] `[[Fiabilidad]]`
+- [ ] `[[Stateless]]` [!] — propiedad transversal, clave en REST y serverless
 
 ### Estilos arquitectónicos clásicos [!]
 
@@ -95,6 +117,12 @@ Son los conceptos más citados desde todos los demás. Merecen estar muy sólido
 - [ ] `[[Microservicio]]` [!]
 - [ ] `[[Serverless]]`
 - [ ] `[[SOA]]`
+
+### Datos — conceptos base (antes de persistencia avanzada)
+
+Primeros patrones de datos que aparecen incluso antes de entrar a Fase 2.
+
+- [ ] `[[Soft delete vs hard delete]]`
 
 ### Seguridad (base mínima)
 
@@ -176,6 +204,9 @@ Cubre el terreno donde la mayoría de arquitectos pasan su carrera. Es la base i
 
 ### Concurrencia y coordinación
 
+- [ ] `[[Lost update problem]]` — justificación canónica del control optimista
+- [ ] `[[Control de concurrencia optimista]]`
+- [ ] `[[Control de concurrencia pesimista]]`
 - [ ] `[[Leader Election]]`
 - [ ] `[[Distributed Lock]]`
 - [ ] `[[Consensus]]`
@@ -183,8 +214,6 @@ Cubre el terreno donde la mayoría de arquitectos pasan su carrera. Es la base i
 - [ ] `[[Raft]]`
 - [ ] `[[Vector Clocks]]`
 - [ ] `[[Lamport Clocks]]`
-- [ ] `[[Control de concurrencia optimista]]`
-- [ ] `[[Control de concurrencia pesimista]]`
 
 ### Observabilidad
 
@@ -196,6 +225,10 @@ Cubre el terreno donde la mayoría de arquitectos pasan su carrera. Es la base i
 - [ ] `[[OpenTelemetry]]`
 - [ ] `[[SLI SLO SLA]]`
 - [ ] `[[Error budget]]`
+
+### Infraestructura web
+
+- [ ] `[[CDN]]` — incluye invalidación, edge caching, conexión con `[[Cacheabilidad HTTP]]`
 
 ### AWS — camino a certificación SAA-C03
 
@@ -212,7 +245,7 @@ El objetivo es comprender los servicios en términos de los conceptos de arriba,
 - [ ] `[[AWS SNS]]`
 - [ ] `[[AWS EventBridge]]`
 - [ ] `[[AWS API Gateway]]`
-- [ ] `[[AWS CloudFront]]`
+- [ ] `[[AWS CloudFront]]` — se enlaza con `[[CDN]]`
 - [ ] `[[AWS Route 53]]`
 - [ ] `[[AWS IAM]]`
 - [ ] `[[AWS KMS]]`
@@ -304,7 +337,7 @@ Aquí converge todo. DDD sin los fundamentos de Fase 1-2 se queda en teoría aca
 - [ ] `[[Consumer Group]]`
 - [ ] `[[At-most-once delivery]]`
 - [ ] `[[At-least-once delivery]]`
-- [ ] `[[Exactly-once delivery]]` [!]
+- [ ] `[[Exactly-once delivery]]` [!] — alias: `Exactly-once semantics`
 - [ ] `[[Ordered delivery]]`
 - [ ] `[[Event Schema]]`
 - [ ] `[[Schema Registry]]`
@@ -342,7 +375,7 @@ Conceptos que te vas a encontrar sí o sí cuando estés en Fase 3, aunque no so
 ## MOCs transversales (cualquier fase)
 
 - [ ] `[[MOC - Arquitectura de Software (root)]]` [!] — índice de índices, puerta de entrada principal.
-- [ ] `[[MOC - Anti-patrones]]` — reúne todos los `#tipo/antipatron`.
+- [ ] `[[MOC - Anti-patrones]]` — reúne todos los `#tipo/antipatron`. Alberga los contrastes menores que no merecen nota propia (respuesta desnuda, 200 OK con errores, URLs hardcodeadas...).
 - [ ] `[[MOC - Trade-offs]]` — reúne todos los `#tipo/tradeoff`.
 
 ---
@@ -384,22 +417,39 @@ Decisiones conscientes de exclusión para mantener foco:
 - **DevOps operativo** (Kubernetes, Terraform, CI/CD) — son importantes pero otro dominio. Lo que sí entra: Observabilidad (que cruza).
 - **Machine Learning / IA** — fuera de alcance.
 - **Otras nubes** (GCP, Azure) — una certificación es suficiente para el salto. Evitar dispersión.
+- **Anti-patrones menores como notas sueltas** — `Respuesta desnuda`, `200 OK con errores en el cuerpo`, `Cliente con URLs hardcodeadas`, `Clave generada por el servidor`, `Operación no-idempotente`. Viven en `[[MOC - Anti-patrones]]` o dentro de la nota del patrón que los contrasta. No merecen nota propia hasta que haya motivo.
+- **RFCs y fuentes como notas** — `RFC 9110`, `Roy Fielding Dissertation`, etc. Son fuentes, viven en el apartado "Fuentes" de las notas que los citan.
+- **Siren y JSON:API como notas individuales** — cubiertos por `[[Formatos de hypermedia]]`. Si más adelante profundizas en uno concreto, se crea entonces.
+- **Preflight request como nota** — vive dentro de `[[CORS]]` salvo que demuestre sustancia propia.
 
 Si en el futuro decides abrir alguna de estas áreas, se añaden al roadmap. Pero por defecto no están.
 
 ---
 
+## Registro de cambios
+
+- **2026-04-18** — creación inicial del roadmap.
+- **2026-04-19** — revisión post-cluster HTTP/REST:
+    - Añadidas: `[[Last-Modified]]`, `[[Peticiones condicionales HTTP]]`, `[[Invalidación de caché]]`, `[[Richardson Maturity Model]]`, `[[Problem Details for HTTP APIs]]`, `[[JSON Patch]]`, `[[JSON Merge Patch]]`, `[[Formatos de hypermedia]]`, `[[HAL]]`, `[[RPC]]`, `[[SOAP]]`, `[[OpenAPI]]`, `[[Stateless]]`, `[[Soft delete vs hard delete]]`, `[[Lost update problem]]`, `[[CDN]]`.
+    - Reorganizada Fase 1 > Comunicación y protocolos en sub-bloques (núcleo HTTP/REST, formatos, alternativas, documentación).
+    - Nueva sección Fase 1 > Datos básicos.
+    - Nueva sección Fase 2 > Infraestructura web.
+    - Alias declarado en `[[Exactly-once delivery]]`.
+    - Añadida sección de exclusiones explícitas.
+
+---
+
 ## Notas finales
 
-Este roadmap tiene ~190 entradas. Eso NO significa que necesites 190 notas consolidadas para saber arquitectura — muchas serán stubs breves, algunas se fusionarán con otras al madurar.
+Este roadmap tiene ~205 entradas. Eso NO significa que necesites 205 notas consolidadas para saber arquitectura — muchas serán stubs breves, algunas se fusionarán con otras al madurar.
 
 La meta no es completitud. La meta es que cuando alguien te pregunte sobre cualquiera de estos temas, tengas un lugar en la bóveda al que ir, aunque sea un stub que empezaste hace meses y ahora amplías.
 
-**Si se hace demasiado grande psicológicamente**: empieza por las `[!]` de Fase 1. Son ~15 notas. Con eso ya estás sobradamente por encima del desarrollador medio.
+**Si se hace demasiado grande psicológicamente**: empieza por las `[!]` de Fase 1. Son ~18 notas. Con eso ya estás sobradamente por encima del desarrollador medio.
 
-Revisión recomendada de este roadmap: **trimestral**. Marcar `[x]` lo consolidado, añadir notas nuevas que hayan aparecido por el camino, y re-priorizar si el trabajo cambia de rumbo.
+Revisión recomendada de este roadmap: **trimestral**, o antes si se cierra un cluster grande (como acaba de ocurrir con HTTP/REST).
 
 ## Relacionado
 
 - [[README]]
-- [[MOC - APIs y Protocolos]]****
+- [[MOC - APIs y Protocolos]]
